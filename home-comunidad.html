@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academia Chamberí · Tu mejor jugada — Variante B (Comunidad)</title>
+<meta name="description" content="Club y escuela de ajedrez en Chamberí, Madrid. Desde quien no sabe mover las piezas hasta la liga. Tu mejor jugada empieza aquí.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/variant-comunidad.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="#" aria-label="Academia Chamberí, inicio">
+      <span class="logo__mark" aria-hidden="true">
+        <i class="g"></i><i class="g"></i><i class="g"></i><i></i><i></i>
+        <i class="g"></i><i class="g"></i><i class="g"></i><i></i><i></i>
+        <i class="g"></i><i class="g"></i><i class="g"></i><i></i><i></i>
+        <i></i><i></i><i></i><i class="g"></i><i class="g"></i>
+        <i></i><i></i><i></i><i class="g"></i><i class="g"></i>
+      </span>
+      <span class="logo__word">ajedrez chamberí<small>academia · club</small></span>
+    </a>
+    <button class="nav__burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav__menu" id="nav-menu" aria-label="Principal">
+      <a href="#infantil">Niños</a>
+      <a href="#academia">La Academia</a>
+      <a href="#club">El Club</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="#jorge">Jorge</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#blog">Blog</a>
+      <a class="btn btn--ghost nav__trial" href="#prueba">Clase de prueba</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO compacto: marca + álbum -->
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="hero__slogan">Escuela y club de ajedrez · Chamberí, Madrid</p>
+      <h1 class="display">Tu mejor <span class="mark">jugada</span><span class="dot">.</span></h1>
+      <p class="hero__subtitle">Ajedrez de calidad. <span class="g">Espíritu de barrio.</span></p>
+      <p class="hero__sub">De no saber mover una pieza a entender de verdad lo que pasa en el tablero, crece con nosotros, <em>partida a partida</em>.</p>
+      <div class="hero__cta">
+        <button class="btn btn--lg" type="button" data-open="join">Únete al club</button>
+      </div>
+      <a class="hero__note hero__map" href="https://www.google.com/maps/search/?api=1&query=Joaqu%C3%ADn%20Mar%C3%ADa%20L%C3%B3pez%2012%2C%20Madrid" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        Joaquín Mª López 12 · Metro Canal y Quevedo · ver mapa
+      </a>
+    </div>
+    <div class="album" aria-label="Recuerdos del club">
+      <figure class="snap r1 land"><img src="img/club-pena.jpg" alt="La peña del club sonriendo tras un torneo"><figcaption>la peña</figcaption></figure>
+      <figure class="snap r2 land"><img src="img/club-ventana.jpg" alt="Dos socios jugando una partida, vistos desde la calle"><figcaption>tarde de viernes</figcaption></figure>
+      <figure class="snap r3 port"><img src="img/club-nino-saludo.jpg" alt="Un adulto y un niño se dan la mano sobre el tablero"><figcaption>grandes y peques</figcaption></figure>
+      <figure class="snap r4 port"><img src="img/club-campeon.jpg" alt="Campeón con la copa del torneo de la Academia Chamberí"><figcaption>campeón de casa</figcaption></figure>
+      <figure class="snap r5 land"><img src="img/club-tablero.jpg" alt="Partida vista desde arriba con el reloj de ajedrez"><figcaption>pensando la jugada</figcaption></figure>
+      <figure class="snap r6 land"><img src="img/club-familia.jpg" alt="Toda la peña del club posando delante del local de Academia Chamberí"><figcaption>fin de temporada</figcaption></figure>
+    </div>
+  </div>
+  <a class="hero__scroll" href="#quiz" aria-label="Baja a ver los niveles">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </a>
+</section>
+
+<!-- BARRA NIVELES + CAPTURA: formulario y visión de niveles fusionados, en la 1ª pantalla -->
+<section class="levelbar" id="quiz">
+  <div class="wrap levelbar__inner">
+    <h2>¿Por dónde empiezas?<small>Dinos cómo juegas y te decimos tu grupo, con clase de prueba gratis.</small></h2>
+    <div class="levels-quick" role="group" aria-label="Elige tu nivel">
+      <button class="lvl" type="button"><b>Infantil</b><span>desde 5 años</span></button>
+      <button class="lvl" type="button"><b>Iniciación</b><span>empiezo de cero</span></button>
+      <button class="lvl" type="button"><b>Intermedio</b><span>quiero subir</span></button>
+      <button class="lvl" type="button"><b>Avanzado</b><span>compito</span></button>
+    </div>
+    <form class="capture" onsubmit="return false">
+      <input type="email" placeholder="tu@email.com" aria-label="Tu correo">
+      <button class="btn btn--spark" type="submit">Mándame mi grupo</button>
+      <span class="hint">▸ Prototipo: el formulario real se monta con Fluent Forms + FluentCRM, etiquetando el lead por nivel.</span>
+    </form>
+  </div>
+</section>
+
+<!-- ACADEMIA: puertas de nivel -->
+<section class="section" id="academia">
+  <div class="wrap">
+    <p class="eyebrow">La Academia</p>
+    <h2>Aquí se gana o se aprende.</h2>
+    <p style="margin:var(--space-2) 0 var(--space-4); max-width:56ch">Cada semana ponemos nuestras partidas de torneo sobre la mesa y las miramos con lupa: estrategia, aperturas, los finales que se nos atragantan. Vamos por grupos: cada uno a su ritmo, pero con la misma exigencia.</p>
+    <div class="doors">
+      <article class="door door--kids" id="infantil">
+        <span class="door__squares" aria-hidden="true">
+          <i class="sq sq--g" style="top:9%; left:78%; --r:12deg"></i>
+          <i class="sq sq--k" style="top:22%; left:90%; --r:-9deg"></i>
+          <i class="sq sq--r" style="top:48%; left:91%; --r:18deg"></i>
+          <i class="sq sq--g" style="top:70%; left:83%; --r:-14deg"></i>
+          <i class="sq sq--k" style="top:88%; left:34%; --r:10deg"></i>
+          <i class="sq sq--r" style="top:92%; left:62%; --r:-6deg"></i>
+        </span>
+        <span class="door__icon pza pza--knight"></span>
+        <p class="door__k">Niños · desde 5 años</p>
+        <h3>Infantil</h3>
+        <p>Juegan, compiten y aprenden sin enterarse. Clases divertidas y torneos para los más peques.</p>
+      </article>
+      <article class="door">
+        <span class="door__icon pza pza--pawn"></span>
+        <p class="door__k">Adultos · de cero</p>
+        <h3>Iniciación</h3>
+        <p>¿No sabes mover las piezas? Pues empezamos por ahí. Aquí nadie nació sabiendo, y no hay prisa ni vergüenza.</p>
+      </article>
+      <article class="door">
+        <span class="door__icon pza pza--bishop"></span>
+        <p class="door__k">Intermedio</p>
+        <h3>Estrategia</h3>
+        <p>Nuestro curso de cada año: lucha por el centro, peón aislado, ataque al enroque. Juego posicional del bueno.</p>
+      </article>
+      <article class="door">
+        <span class="door__icon pza pza--queen"></span>
+        <p class="door__k">Avanzado · competición</p>
+        <h3>Alto nivel</h3>
+        <p>Para los que ya competimos: cálculo, análisis, repertorio y mucho debatir entre nosotros.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- JORGE: autoridad -->
+<section class="section" id="jorge" style="background:var(--bg-alt); border-block:var(--rule) solid var(--ink)">
+  <div class="wrap jorge">
+    <figure class="jorge__photo"><img src="img/jorge.jpg" alt="Jorge Castellanos analizando una partida en el tablero junto a la ventana del club"></figure>
+    <div>
+      <p class="eyebrow">Maestro FIDE</p>
+      <h2>Jorge Castellanos</h2>
+      <div class="jorge__creds">
+        <span class="stamp">Psicólogo</span>
+        <span class="stamp">Jugador en activo</span>
+        <span class="stamp">+15 años enseñando</span>
+      </div>
+      <div class="jorge__bio">
+        <p>Lo primero que le mantuvo quieto en una mesa más de diez minutos fue un tablero de ajedrez. No lo ha soltado desde entonces.</p>
+        <p>Enseña a entender el ajedrez, no a memorizarlo. En cada partida busca lo estructural: por qué una jugada funciona, más que la variante de turno.</p>
+        <p>Cada semana analiza con sus alumnos las partidas que juegan en torneo, y las cruza con las de los grandes maestros para que cada idea tenga su porqué.</p>
+        <p>Defiende que se aprende mejor exigiendo a cada uno en su justa medida, sin prisa y sin miedo a competir.</p>
+        <p>Y disfruta de la historia del juego: detrás de cada apertura hay una anécdota y, casi siempre, una partida que merece la pena estudiar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLUB: comunidad + competición -->
+<section class="club section" id="club">
+  <div class="wrap">
+    <p class="eyebrow">El Club</p>
+    <h2 style="color:#fff; max-width:20ch">Compite sin miedo.</h2>
+    <p class="club__intro">Desde la primera partida del meetup hasta la liga, aquí se compite a todos los niveles. Tres maneras de hacerlo:</p>
+    <div class="club__cards">
+      <article class="ccard">
+        <figure class="ccard__img"><span class="ccard__n">01</span><img src="img/club-torneos.jpg" alt="Una jugadora concentrada en su partida durante un torneo del club"></figure>
+        <div class="ccard__body">
+          <h3>Torneos internos</h3>
+          <p>Nuestro campeonato de cada temporada. Se cruzan el que acaba de federarse y el que ya pega fuerte (Jorge incluido), cada uno en su nivel.</p>
+        </div>
+      </article>
+      <article class="ccard">
+        <figure class="ccard__img"><span class="ccard__n">02</span><img src="img/club-compe.jpg" alt="Varias partidas simultáneas en una jornada de competición"></figure>
+        <div class="ccard__body">
+          <h3>Competiciones</h3>
+          <p>Salimos a competir: cuatro equipos en la Liga por Equipos de Madrid y nuestro propio Open con La Didáctica, puntuable para el ELO FIDE.</p>
+        </div>
+      </article>
+      <article class="ccard ccard--cta">
+        <figure class="ccard__img"><img src="img/club-meetup.jpg" alt="Gente del club reunida en torno a una partida en el meetup"></figure>
+        <div class="ccard__body">
+          <h3>Meetups</h3>
+          <span class="ccard__free">Gratis · abierto</span>
+          <p>La forma más fácil de conocernos en un ambiente distendido, compitiendo y disfrutando.</p>
+          <p class="ccard__stat">1.465 personas · +400 quedadas · 4,9★</p>
+          <a class="btn btn--spark ccard__btn" href="https://www.meetup.com/es-es/madrid-chess/" target="_blank" rel="noopener">Ven un viernes →</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="agenda" style="margin-top:var(--space-6)">
+      <p class="eyebrow" style="color:var(--green-light)">Próximos eventos</p>
+      <div class="event"><div class="event__date"><b>12</b><span>JUL</span></div><div><strong>Torneo interno de verano</strong> · suizo a 6 rondas (socios)</div></div>
+      <div class="event"><div class="event__date"><b>JUL</b><span>—AGO</span></div><div><strong>Talleres de Verano 2026</strong> · niños y adultos, con inscripción</div></div>
+      <div class="event"><div class="event__date"><b>05</b><span>SEP</span></div><div><strong>Campeonato individual del club</strong> · socios</div></div>
+    </div>
+    <p style="margin-top:var(--space-3)"><a class="btn btn--ghost" href="eventos.html" style="border-color:#fff; color:#fff">Ver todos los eventos →</a></p>
+  </div>
+</section>
+
+<!-- PRUEBA SOCIAL: stats + testimonios -->
+<section class="section" id="prueba">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>87</b><span>jugando cada semana</span></div>
+      <div class="stat"><b>21</b><span>en los equipos</span></div>
+      <div class="stat"><b>4</b><span>equipos en la liga</span></div>
+      <div class="stat"><b>9</b><span>años en Chamberí</span></div>
+    </div>
+    <div class="quotes" style="margin-top:var(--space-5)">
+      <blockquote class="quote"><p>"Jorge es muy cercano y didáctico [...] Es apasionante escuchar a Jorge desmenuzar las partidas de los grandes maestros [...]. Su clase es sin duda uno de mis ratos favoritos de la semana."</p><cite>— Ignacio Rebollo Rico</cite></blockquote>
+      <blockquote class="quote"><p>"Este club es como una familia [...] los viernes se puede ir a jugar sin importar el nivel que tengas, el ambiente es genial y siempre aprendes una pequeña cosa más sobre ajedrez."</p><cite>— Antonio Reina Cascos</cite></blockquote>
+      <blockquote class="quote"><p>"He descubierto un club familiar [...] en el cual se respira ajedrez en todo momento y se enseña con una calidad humana que [...] es difícil de igualar."</p><cite>— Arash Soofi Alizadeh</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- CURSOS / PACK -->
+<section class="section" id="cursos" style="background:var(--bg-alt); border-block:var(--rule) solid var(--ink)">
+  <div class="wrap" style="display:grid; gap:var(--space-4)">
+    <div>
+      <p class="eyebrow">Cursos</p>
+      <h2>¿Estás empezando? Empieza con buen pie.</h2>
+      <p style="margin-top:var(--space-2); max-width:74ch; font-size:var(--fs-lg)">El ajedrez es un hobby precioso que te puede acompañar el resto de tu vida.<br>Lo importante es empezar: sin prisa y en buena compañía.</p>
+    </div>
+    <div class="pack">
+      <span class="tape tape--ink">Pack de bienvenida</span>
+      <div class="pack__grid">
+        <div class="pack__left">
+          <h3>Tus primeros 30 días de ajedrez.</h3>
+          <ul class="pack__list">
+            <li><strong>Curso de Iniciación Online</strong>: grabado, con ejercicios, a tu ritmo.</li>
+            <li><strong>Un mes de clases presenciales</strong> con nosotros.</li>
+            <li><strong>Forma parte del club</strong> y compite durante una temporada.</li>
+          </ul>
+        </div>
+        <div class="pack__right">
+          <div>
+            <p class="price">70€</p>
+            <p class="pack__note">pago único · todo incluido</p>
+          </div>
+          <a class="btn btn--lg" href="#" style="background:#fff; color:var(--ink)">Empezar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="news section" id="news">
+  <div class="wrap wrap--narrow" style="text-align:center">
+    <p class="eyebrow" style="color:#fff; justify-content:center">Los Académicos</p>
+    <h2 style="color:#fff">Te contamos lo que pasa en el club.</h2>
+    <p style="color:#eafbe7; margin-top:var(--space-2)">Torneos, quedadas y cuándo abrimos grupos.<br>Sin spam, solo ajedrez.</p>
+    <form class="news__form" style="justify-content:center" onsubmit="return false">
+      <input type="email" placeholder="tu@email.com" aria-label="Tu correo">
+      <button class="btn btn--spark btn--lg" type="submit">Apuntarme</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contacto">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__col">
+        <span class="logo__word" style="color:#fff; font-size:1.2rem">ajedrez chamberí<small style="color:var(--green-light)">academia · club</small></span>
+        <p style="color:#cfcfcf; font-size:var(--fs-sm); margin-top:var(--space-2); max-width:30ch">Jugamos al ajedrez en Chamberí. Ven a por tu mejor jugada.</p>
+      </div>
+      <div class="footer__col"><h4>Academia</h4><ul><li><a href="#academia">Infantil</a></li><li><a href="#academia">Iniciación</a></li><li><a href="#academia">Estrategia</a></li><li><a href="#academia">Avanzado</a></li></ul></div>
+      <div class="footer__col"><h4>Club</h4><ul><li><a href="#club">Liga de Madrid</a></li><li><a href="#club">Torneos internos</a></li><li><a href="#club">Quedadas</a></li><li><a href="#blog">Blog</a></li></ul></div>
+      <div class="footer__col"><h4>Visítanos</h4><ul><li>Joaquín Mª López 12</li><li>28015 Madrid</li><li><a href="#">Instagram</a> · <a href="#">YouTube</a></li><li><a href="#prueba">Clase de prueba</a></li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Academia Chamberí</span>
+      <span>Prototipo · Variante B · Comunidad</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL: Únete al club (popup de alta directa) -->
+<div class="modal" id="join" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="join-title">
+    <button class="modal__x" type="button" data-close aria-label="Cerrar">×</button>
+    <p class="eyebrow">Únete al club</p>
+    <h2 id="join-title">Apúntate en un minuto.</h2>
+    <p style="font-size:var(--fs-sm); color:var(--ink-soft)">Déjanos tus datos y te escribimos para tu primer día. Sin compromiso.</p>
+    <form class="join-form" onsubmit="return false">
+      <label>Nombre <input type="text" placeholder="Tu nombre" autocomplete="name"></label>
+      <label>Email <input type="email" placeholder="tu@email.com" autocomplete="email"></label>
+      <label>Tu nivel
+        <select>
+          <option>Infantil (desde 5 años)</option>
+          <option>Iniciación (empiezo de cero)</option>
+          <option>Intermedio</option>
+          <option>Avanzado / competición</option>
+        </select>
+      </label>
+      <button class="btn btn--spark btn--lg" type="submit">Quiero apuntarme</button>
+      <p class="hint">▸ Prototipo: en la web se monta como popup con Fluent Forms + FluentCRM.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Menú móvil (hamburguesa)
+  const burger = document.querySelector('.nav__burger');
+  const navMenu = document.querySelector('.nav__menu');
+  if (burger && navMenu) {
+    burger.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open);
+    });
+    navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navMenu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false');
+    }));
+  }
+
+  // Reveal on scroll (respeta reduced-motion vía CSS)
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.section > .wrap').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+
+  // Álbum: las fotos caen una a una sobre la mesa (la última = la peña delante del local)
+  const snaps = document.querySelectorAll('.album .snap');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    snaps.forEach(s => s.classList.add('in'));
+  } else {
+    snaps.forEach((s, i) => setTimeout(() => s.classList.add('in'), 260 + i * 280));
+  }
+
+  // Selector de nivel: marca el elegido y enfoca el email (prototipo, no envía)
+  document.querySelectorAll('.lvl').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.lvl').forEach(b => b.classList.remove('sel'));
+      btn.classList.add('sel');
+      const mail = document.querySelector('.capture input');
+      if (mail) mail.focus();
+    });
+  });
+
+  // Modal "Únete al club"
+  const modal = document.getElementById('join');
+  const openModal = () => { modal.hidden = false; const f = modal.querySelector('input, select, button'); if (f) f.focus(); };
+  const closeModal = () => { modal.hidden = true; };
+  document.querySelectorAll('[data-open="join"]').forEach(b => b.addEventListener('click', openModal));
+  modal.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeModal));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+</script>
+</body>
+</html>

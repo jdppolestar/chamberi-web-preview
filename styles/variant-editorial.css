@@ -1,0 +1,103 @@
+/* Variante A - Club editorial (biblioteca decimonónica x diseño suizo)
+   Emoción: respeto silencioso. Blanco/negro mandando, verde/rojo acento mínimo,
+   retícula estricta, hairlines, secciones numeradas, una serif literaria para citas. */
+
+:root {
+  --bg: #fbfbf9;
+  --bg-alt: #ffffff;
+  --fg: #111111;
+  --accent: #009900;
+  --spark: #ff2d55;
+  --on-accent: #ffffff;
+  --hair: #111111;
+  --font-serif: "Newsreader", Georgia, serif;
+  --rule: 1px;           /* editorial = hairlines */
+  --rule-thick: 2px;
+}
+
+body { background: var(--bg); }
+
+/* Secciones numeradas con hairline superior */
+.ed-sec { border-top: var(--rule) solid var(--hair); padding-block: var(--space-6); }
+.ed-num { font-family: var(--font-mono); font-size: var(--fs-eyebrow); letter-spacing: var(--tracking-wider); text-transform: uppercase; color: var(--gray-700); display: flex; justify-content: space-between; margin-bottom: var(--space-4); }
+.ed-num b { color: var(--accent); font-weight: 600; }
+
+h1, h2, h3 { letter-spacing: -0.025em; }
+.ed-kicker { font-family: var(--font-serif); font-style: italic; font-size: var(--fs-xl); color: var(--ink-soft); max-width: 38ch; }
+
+/* HERO editorial */
+.ehero { padding-block: var(--space-7) var(--space-6); }
+.ehero__top { font-family: var(--font-mono); font-size: var(--fs-eyebrow); letter-spacing: var(--tracking-wider); text-transform: uppercase; color: var(--gray-700); display: flex; gap: var(--space-3); flex-wrap: wrap; padding-bottom: var(--space-3); border-bottom: var(--rule-thick) solid var(--hair); margin-bottom: var(--space-5); }
+.ehero__top .sq { width: .8em; height: .8em; background: var(--accent); display: inline-block; margin-right: .5em; }
+.ehero h1 { font-size: var(--fs-display); font-weight: 800; max-width: 16ch; }
+.ehero h1 .it { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+.ehero__grid { display: grid; gap: var(--space-5); margin-top: var(--space-5); }
+.ehero__lead { font-family: var(--font-serif); font-size: var(--fs-xl); line-height: 1.4; max-width: 34ch; }
+.ehero__meta { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--gray-700); border-top: var(--rule) solid var(--hair); padding-top: var(--space-2); margin-top: var(--space-3); }
+.ehero__cta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.ehero__plate { border: var(--rule) solid var(--hair); }
+.ehero__plate .ph { min-height: 340px; border: 0; background: #fff; color: var(--gray-500); }
+.ehero__caption { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--gray-700); padding: .7rem 1rem; border-top: var(--rule) solid var(--hair); }
+
+/* Botones editorial: contorno fino */
+.ebtn { display: inline-flex; align-items: center; gap: .6em; font-family: var(--font-mono); font-weight: 600; font-size: var(--fs-sm); letter-spacing: .04em; text-transform: uppercase; padding: .85em 1.4em; border: var(--rule-thick) solid var(--hair); background: transparent; color: var(--fg); transition: background .15s, color .15s; cursor: pointer; }
+.ebtn:hover { background: var(--hair); color: #fff; }
+.ebtn--solid { background: var(--accent); color: #fff; border-color: var(--accent); }
+.ebtn--solid:hover { background: var(--green-dark); }
+
+/* Niveles como índice tipográfico (no tarjetas) */
+.idx { border-top: var(--rule) solid var(--hair); }
+.idx__row { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); padding-block: var(--space-3); border-bottom: var(--rule) solid var(--hair); align-items: baseline; transition: padding-left .15s; }
+.idx__row:hover { padding-left: var(--space-2); }
+.idx__n { font-family: var(--font-mono); color: var(--accent); font-weight: 600; }
+.idx__row h3 { font-size: var(--fs-h3); }
+.idx__row p { color: var(--ink-soft); margin-top: .3rem; }
+.idx__tag { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gray-700); }
+
+/* Jorge editorial = ficha de autor */
+.author { display: grid; gap: var(--space-4); }
+.author__plate { border: var(--rule) solid var(--hair); }
+.author__plate .ph { min-height: 320px; border: 0; }
+.author blockquote { font-family: var(--font-serif); font-size: var(--fs-h3); font-style: italic; line-height: 1.4; max-width: 24ch; }
+.author .credit { font-family: var(--font-mono); font-size: var(--fs-sm); letter-spacing: .04em; text-transform: uppercase; color: var(--gray-700); margin-top: var(--space-3); }
+
+/* Datos del club: tabla limpia */
+.ledger { width: 100%; border-collapse: collapse; margin-top: var(--space-3); }
+.ledger td { border-top: var(--rule) solid var(--hair); padding: var(--space-2) 0; font-family: var(--font-mono); font-size: var(--fs-sm); }
+.ledger td:last-child { text-align: right; color: var(--accent); font-weight: 600; }
+
+/* Stats editorial: cifras grandes con hairline */
+.figs { display: grid; gap: 0; grid-template-columns: 1fr 1fr; border-top: var(--rule) solid var(--hair); }
+.fig { padding: var(--space-3) 0; border-bottom: var(--rule) solid var(--hair); }
+.fig b { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem,7vw,3.6rem); display: block; line-height: 1; }
+.fig span { font-family: var(--font-mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gray-700); }
+
+/* Testimonios editorial */
+.epull { font-family: var(--font-serif); font-style: italic; font-size: var(--fs-xl); line-height: 1.45; padding-block: var(--space-3); border-bottom: var(--rule) solid var(--hair); }
+.epull cite { display: block; font-family: var(--font-mono); font-style: normal; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gray-700); margin-top: var(--space-2); }
+
+/* Quiz editorial */
+.equiz { background: var(--bg-alt); border: var(--rule-thick) solid var(--hair); padding: clamp(1.5rem,4vw,var(--space-5)); }
+.equiz__opts { display: grid; gap: 0; margin-top: var(--space-3); }
+.equiz__opt { display: flex; gap: var(--space-2); padding: var(--space-2) 0; border-top: var(--rule) solid var(--hair); font-family: var(--font-body); cursor: pointer; background: none; text-align: left; }
+.equiz__opt:hover { color: var(--accent); }
+.equiz__opt b { font-family: var(--font-mono); color: var(--accent); }
+
+/* Pack editorial */
+.epack { border: var(--rule-thick) solid var(--hair); padding: clamp(1.5rem,4vw,var(--space-5)); display: grid; gap: var(--space-2); }
+.epack .price { font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem,9vw,5rem); line-height: 1; }
+.epack .price small { font-family: var(--font-mono); font-size: 1rem; color: var(--spark); display: inline-block; vertical-align: super; }
+
+/* Newsletter editorial */
+.enews { border-top: var(--rule-thick) solid var(--hair); }
+.enews__form { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); max-width: 480px; }
+.enews__form input { flex: 1 1 220px; padding: .9em 1em; border: var(--rule-thick) solid var(--hair); font-family: var(--font-body); font-size: var(--fs-base); background: #fff; }
+
+@media (min-width: 760px) {
+  .figs { grid-template-columns: repeat(4, 1fr); }
+  .epulls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-4); }
+}
+@media (min-width: 940px) {
+  .ehero__grid { grid-template-columns: 1.2fr 1fr; align-items: end; }
+  .author { grid-template-columns: 1fr 1.3fr; align-items: center; }
+}

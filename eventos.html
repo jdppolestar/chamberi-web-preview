@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventos · Academia Chamberí</title>
+<meta name="description" content="Quedadas abiertas, torneos y talleres del club de ajedrez de Chamberí. Meetups gratuitos para todos los niveles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/variant-comunidad.css">
+<link rel="stylesheet" href="styles/eventos.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="home-comunidad.html" aria-label="Academia Chamberí, inicio">
+      <span class="logo__mark" aria-hidden="true">
+        <i class="g"></i><i class="g"></i><i class="g"></i><i></i><i></i>
+        <i class="g"></i><i class="g"></i><i class="g"></i><i></i><i></i>
+        <i class="g"></i><i class="g"></i><i class="g"></i><i></i><i></i>
+        <i></i><i></i><i></i><i class="g"></i><i class="g"></i>
+        <i></i><i></i><i></i><i class="g"></i><i class="g"></i>
+      </span>
+      <span class="logo__word">ajedrez chamberí<small>academia · club</small></span>
+    </a>
+    <button class="nav__burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav__menu" id="nav-menu" aria-label="Principal">
+      <a href="home-comunidad.html#infantil">Niños</a>
+      <a href="home-comunidad.html#academia">La Academia</a>
+      <a href="home-comunidad.html#club">El Club</a>
+      <a href="eventos.html" aria-current="page">Eventos</a>
+      <a href="home-comunidad.html#jorge">Jorge</a>
+      <a href="home-comunidad.html#cursos">Cursos</a>
+      <a class="btn btn--ghost nav__trial" href="home-comunidad.html#prueba">Clase de prueba</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="ev-hero">
+  <div class="wrap">
+    <p class="eyebrow">El Club · Eventos</p>
+    <h1 class="display">Aquí siempre se juega.</h1>
+    <p>Quedadas abiertas a todo el mundo, torneos del club y talleres a lo largo del año. Mira lo que viene y apúntate a lo que te encaje.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <!-- Filtros -->
+  <div class="filters" role="group" aria-label="Filtrar eventos">
+    <span class="filters__label">Filtrar</span>
+    <button class="filter on" type="button" data-filter="all">Todos</button>
+    <button class="filter" type="button" data-filter="meetup">Meetups</button>
+    <button class="filter" type="button" data-filter="torneo">Torneos</button>
+    <button class="filter" type="button" data-filter="taller">Talleres</button>
+  </div>
+  <div class="filters" role="group" aria-label="Filtrar por mes">
+    <span class="filters__label">Mes</span>
+    <button class="filter on" type="button" data-month="all">Todos</button>
+    <button class="filter" type="button" data-month="jun">Jun</button>
+    <button class="filter" type="button" data-month="jul">Jul</button>
+    <button class="filter" type="button" data-month="ago">Ago</button>
+    <button class="filter" type="button" data-month="sep">Sep</button>
+  </div>
+  <div class="legend" aria-hidden="true">
+    <span><i class="i--meetup"></i> Meetup: gratis y abierto a todos</span>
+    <span><i class="i--torneo"></i> Torneo: competición del club</span>
+    <span><i class="i--taller"></i> Taller: formación puntual</span>
+  </div>
+
+  <!-- Lista -->
+  <div class="ev-list">
+
+    <article class="ev" data-type="meetup" data-month="all">
+      <div class="ev__date"><b>VIE</b><span>18:30</span><span class="rec">cada 15 días</span></div>
+      <div class="ev__main">
+        <div class="ev__tags"><span class="tagx tagx--meetup">Meetup</span><span class="tagx tagx--free">Gratis · todos los niveles</span></div>
+        <h3>Quedada de los viernes</h3>
+        <p>Partidas amistosas para cualquiera, juegues como juegues. Más de 400 quedadas desde 2019 y 1.465 personas en la comunidad.</p>
+        <a class="btn" href="https://www.meetup.com/es-es/madrid-chess/" target="_blank" rel="noopener">Apuntarme en Meetup ↗</a>
+      </div>
+    </article>
+
+    <article class="ev" data-type="torneo" data-month="jul">
+      <div class="ev__date"><b>12</b><span>JUL</span></div>
+      <div class="ev__main">
+        <div class="ev__tags"><span class="tagx tagx--torneo">Torneo</span><span class="tagx tagx--access">Socios</span></div>
+        <h3>Torneo interno de verano</h3>
+        <p>Suizo a 6 rondas entre los jugadores del club. Ritmo rápido y buen ambiente.</p>
+        <a class="btn btn--ghost" href="#">Inscribirme</a>
+      </div>
+    </article>
+
+    <article class="ev" data-type="taller" data-month="ago">
+      <div class="ev__date"><b>JUL</b><span>—AGO</span></div>
+      <div class="ev__main">
+        <div class="ev__tags"><span class="tagx tagx--taller">Taller</span><span class="tagx tagx--access">Con inscripción</span><span class="tagx tagx--access">Niños y adultos</span></div>
+        <h3>Talleres de Verano 2026</h3>
+        <p>Ajedrez en formato intensivo durante el verano: iniciación para los más peques, finales y estrategia para quien quiere apretar.</p>
+        <a class="btn btn--ghost" href="#">Más información</a>
+      </div>
+    </article>
+
+    <article class="ev" data-type="torneo" data-month="jun">
+      <div class="ev__date"><b>20</b><span>JUN</span></div>
+      <div class="ev__main">
+        <div class="ev__tags"><span class="tagx tagx--torneo">Torneo</span><span class="tagx tagx--access">Niños · con inscripción</span></div>
+        <h3>Torneo infantil de fin de curso</h3>
+        <p>Tres categorías por edad para cerrar la temporada. Premios para todos los participantes.</p>
+        <a class="btn btn--ghost" href="#">Inscribir a mi hijo/a</a>
+      </div>
+    </article>
+
+    <article class="ev" data-type="meetup" data-month="all">
+      <div class="ev__date"><b>VIE</b><span>18:30</span><span class="rec">cada 15 días</span></div>
+      <div class="ev__main">
+        <div class="ev__tags"><span class="tagx tagx--meetup">Meetup</span><span class="tagx tagx--free">Gratis · todos los niveles</span></div>
+        <h3>Torneo amistoso de la comunidad</h3>
+        <p>El meetup en versión torneo relámpago: rondas rápidas, sin presión y abierto a quien quiera venir.</p>
+        <a class="btn" href="https://www.meetup.com/es-es/madrid-chess/" target="_blank" rel="noopener">Apuntarme en Meetup ↗</a>
+      </div>
+    </article>
+
+    <article class="ev" data-type="torneo" data-month="sep">
+      <div class="ev__date"><b>05</b><span>SEP</span></div>
+      <div class="ev__main">
+        <div class="ev__tags"><span class="tagx tagx--torneo">Torneo</span><span class="tagx tagx--access">Socios</span></div>
+        <h3>Campeonato individual del club</h3>
+        <p>El clásico de la temporada: todos contra todos por el título interno del año.</p>
+        <a class="btn btn--ghost" href="#">Inscribirme</a>
+      </div>
+    </article>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__col">
+        <span class="logo__word" style="color:#fff; font-size:1.2rem">ajedrez chamberí<small style="color:var(--green-light)">academia · club</small></span>
+        <p style="color:#cfcfcf; font-size:var(--fs-sm); margin-top:var(--space-2); max-width:30ch">Jugamos al ajedrez en Chamberí. Ven a por tu mejor jugada.</p>
+      </div>
+      <div class="footer__col"><h4>Eventos</h4><ul><li><a href="https://www.meetup.com/es-es/madrid-chess/" target="_blank" rel="noopener">Meetup del viernes</a></li><li>Torneos del club</li><li>Talleres</li></ul></div>
+      <div class="footer__col"><h4>Club</h4><ul><li><a href="home-comunidad.html#club">El Club</a></li><li><a href="home-comunidad.html#jorge">Jorge</a></li><li><a href="home-comunidad.html#academia">La Academia</a></li></ul></div>
+      <div class="footer__col"><h4>Visítanos</h4><ul><li>Joaquín Mª López 12</li><li>28015 Madrid</li><li>Metro Canal y Quevedo</li><li><a href="home-comunidad.html#prueba">Clase de prueba</a></li></ul></div>
+    </div>
+    <div class="footer__bottom"><span>© 2026 Academia Chamberí</span><span>Prototipo · Eventos</span></div>
+  </div>
+</footer>
+
+<script>
+  // Menú móvil (hamburguesa)
+  const burger = document.querySelector('.nav__burger');
+  const navMenu = document.querySelector('.nav__menu');
+  if (burger && navMenu) {
+    burger.addEventListener('click', () => { const o = navMenu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+    navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { navMenu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }));
+  }
+
+  const typePills = document.querySelectorAll('.filter[data-filter]');
+  const monthPills = document.querySelectorAll('.filter[data-month]');
+  const evs = document.querySelectorAll('.ev');
+  let curType = 'all', curMonth = 'all';
+  function apply() {
+    evs.forEach(ev => {
+      const okType = curType === 'all' || ev.dataset.type === curType;
+      const okMonth = curMonth === 'all' || ev.dataset.month === 'all' || ev.dataset.month === curMonth;
+      ev.hidden = !(okType && okMonth);
+    });
+  }
+  typePills.forEach(p => p.addEventListener('click', () => {
+    typePills.forEach(x => x.classList.remove('on')); p.classList.add('on');
+    curType = p.dataset.filter; apply();
+  }));
+  monthPills.forEach(p => p.addEventListener('click', () => {
+    monthPills.forEach(x => x.classList.remove('on')); p.classList.add('on');
+    curMonth = p.dataset.month; apply();
+  }));
+</script>
+</body>
+</html>
