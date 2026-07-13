@@ -1,0 +1,126 @@
+/* El Club - página (comunidad + competición). Reutiliza tokens/base/variant-comunidad; solo lo propio de esta página. */
+
+/* --- Hero: un club de verdad --- */
+.club-hero { padding-block: var(--space-5) var(--space-6); border-bottom: var(--rule-thick) solid var(--ink); background: var(--ink); color: #fff; }
+.club-hero__grid { display: grid; gap: var(--space-4); align-items: center; }
+.club-hero .eyebrow { color: var(--green-light); }
+.club-hero .eyebrow::before { background: var(--green-light); }
+.club-hero .display { font-size: clamp(2.6rem, 1.4rem + 4.2vw, 4rem); line-height: 0.98; color: #fff; }
+.club-hero .display .mark { background: linear-gradient(transparent 68%, var(--green-light) 68% 90%, transparent 90%); padding-inline: 0.04em; }
+.club-hero .display .dot { color: var(--green-light); }
+.club-lead { display: grid; gap: var(--space-2); margin: var(--space-3) 0 var(--space-4); max-width: 48ch; }
+.club-lead p { font-size: var(--fs-lg); color: var(--on-dark-soft); }
+.club-lead .g { color: var(--green-light); font-weight: 600; }
+.club-cta { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.club-hero .btn--ghost { color: #fff; border-color: #fff; }
+.club-cta .btn { min-width: 13rem; justify-content: center; }
+/* Galería rotatoria del Open (fotos b/n del torneo) */
+.club-gallery { position: relative; margin: 0; border: var(--rule) solid #fff; box-shadow: 10px 10px 0 rgba(0,0,0,.55); aspect-ratio: 4 / 3; overflow: hidden; background: #000; }
+.club-gallery img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease; }
+.club-gallery img.is-active { opacity: 1; }
+.club-gallery__cap { position: absolute; left: 0; bottom: 0; z-index: 2; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--ink); border-top: var(--rule) solid #fff; border-right: var(--rule) solid #fff; padding: 0.45em 0.75em; }
+@media (prefers-reduced-motion: reduce) { .club-gallery img { transition: none; } }
+.club-foto { margin: 0; border: var(--rule) solid var(--ink); box-shadow: var(--shadow-hard); overflow: hidden; aspect-ratio: 4 / 3; background: var(--gray-200); }
+.club-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* --- Ven un viernes (Meetup, puerta gratis) --- */
+.viernes { background: var(--bg); border-bottom: var(--rule) solid var(--ink); }
+.viernes__grid { display: grid; gap: var(--space-4); align-items: center; }
+.viernes__lead { font-size: var(--fs-lg); color: var(--ink-soft); max-width: 48ch; margin-top: var(--space-2); }
+.viernes__lead .g { color: var(--spark-ink); font-weight: 600; }
+.viernes__free { display: inline-block; font-family: var(--font-mono); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--spark); border: var(--rule) solid var(--ink); padding: 0.55em 0.9em; box-shadow: 4px 4px 0 rgba(0,0,0,.2); transform: rotate(-2deg); margin-bottom: var(--space-4); }
+/* La sección del viernes se unifica con el rosa (spark) */
+.viernes .club-foto { border-color: var(--spark); box-shadow: 8px 8px 0 var(--spark); }
+.viernes__stats { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.vstat { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gray-700); border: var(--rule) solid var(--spark); padding: 0.5em 0.8em; background: #fff; display: inline-flex; align-items: baseline; gap: 0.5em; }
+.vstat b { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; color: var(--spark-ink); }
+.viernes__cta { margin-top: var(--space-4); }
+
+/* --- La vida del club: torneos internos + entrenamiento de aperturas --- */
+.vida { background: var(--bg-alt); border-bottom: var(--rule) solid var(--ink); }
+.vida__lead { font-size: var(--fs-lg); color: var(--ink-soft); max-width: 44ch; }
+.vida__grid { display: grid; gap: var(--space-4); margin-top: var(--space-5); }
+.pieza { border: var(--rule) solid var(--ink); background: #fff; padding: var(--space-4); box-shadow: var(--shadow-hard); }
+.pieza__k { display: block; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 0.4rem; }
+.pieza h3 { font-size: var(--fs-h3); margin-bottom: 0.5rem; }
+.pieza p { font-size: var(--fs-base); color: var(--ink-soft); max-width: 46ch; }
+.pieza p + p { margin-top: var(--space-2); }
+.pieza .g { color: var(--accent-ink); font-weight: 600; }
+/* Motivos visuales por formato: reloj (torneos) y blancas/negras (aperturas) */
+.pieza__clock { display: inline-flex; align-items: baseline; font-family: var(--font-mono); font-weight: 700; font-size: 2rem; color: #fff; background: var(--ink); padding: 0.15em 0.5em; letter-spacing: 0.02em; margin-bottom: var(--space-3); }
+.pieza__clock span { color: var(--green-light); padding: 0 0.12em; }
+.pieza__colors { display: inline-flex; gap: 6px; margin-bottom: var(--space-3); }
+.pieza__colors i { width: 2rem; height: 2rem; border: var(--rule) solid var(--ink); display: block; }
+.pieza__colors .b { background: var(--ink); }
+.pieza__colors .w { background: #fff; }
+.ritmo { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--space-3); }
+.ritmo span { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-700); border: 2px solid var(--ink); padding: 0.35em 0.6em; }
+
+/* --- Los equipos: escalera de divisiones (fondo oscuro, verde protagonista) --- */
+.equipos { background: var(--ink); color: #fff; border-block: var(--rule-thick) solid var(--ink); }
+.equipos .eyebrow { color: var(--green-light); }
+.equipos .eyebrow::before { background: var(--green-light); }
+.equipos h2 { color: #fff; }
+.equipos__intro { color: var(--on-dark-soft); max-width: 58ch; margin-top: var(--space-2); font-size: var(--fs-lg); }
+/* Banda de números antes de la escalera */
+.equipos__stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); margin-top: var(--space-5); }
+.stat2 { border: var(--rule) solid var(--line-dark); padding: var(--space-3) var(--space-4); }
+.stat2 b { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 0.9; letter-spacing: var(--tracking-tight); color: var(--green-light); }
+.stat2 span { display: block; margin-top: 0.4rem; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-dark-soft); }
+/* Escalera de divisiones: rango 1ª/2ª/3ª a la izquierda */
+.escalera { display: grid; gap: var(--space-3); margin-top: var(--space-4); list-style: none; }
+.rung { border: var(--rule) solid var(--line-dark); background: var(--surface-dark); padding: var(--space-4); display: grid; grid-template-columns: auto 1fr; gap: var(--space-4); align-items: start; }
+.rung--top { border-color: var(--green-light); }
+.rung__rank { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 1.8rem + 3vw, 4.2rem); line-height: 0.8; letter-spacing: var(--tracking-tight); color: var(--line-dark); }
+.rung--top .rung__rank { color: var(--green-light); }
+.rung__rank sup { font-size: 0.5em; }
+.rung__body { display: grid; gap: 0.4rem; }
+.rung__lvl { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-light); }
+.rung__div { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-h3); color: #fff; letter-spacing: var(--tracking-tight); }
+/* solo el párrafo de descripción (rank y lvl son <p> nativos, proto usaba <span>): excluir lvl y rank */
+.rung__body p:not(.rung__lvl) { color: var(--on-dark-soft); font-size: var(--fs-base); max-width: 60ch; }
+
+/* --- Hazte socio (conversión) --- */
+.socio { background: var(--bg); border-bottom: var(--rule) solid var(--ink); }
+/* Carnet de socio: la tarjeta imita un carnet de club (logo + temporada + beneficios + metadatos) */
+.carnet { border: var(--rule) solid var(--ink); box-shadow: var(--shadow-hard); background: #fff; margin-top: var(--space-4); }
+.carnet__head { background: var(--accent-ink); border-bottom: var(--rule) solid var(--ink); padding: var(--space-3) var(--space-4); display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.carnet__brand { display: flex; align-items: center; gap: 0.8rem; }
+.carnet__head .logo__mark i { background: rgba(255,255,255,0.4); }
+.carnet__head .logo__mark i.g { background: #fff; }
+.carnet__word { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; line-height: 1; letter-spacing: -0.01em; color: #fff; white-space: nowrap; }
+.carnet__word small { display: block; font-family: var(--font-mono); font-weight: 600; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green-tint); margin-top: 3px; }
+.carnet__type { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-tint); }
+.carnet__body { padding: var(--space-5); display: grid; gap: var(--space-5); }
+.carnet__lbl { display: block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: var(--space-3); }
+.carnet__join { display: grid; gap: var(--space-3); align-content: start; }
+.carnet__price { line-height: 0.9; }
+.carnet__price b { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.8rem, 2rem + 3vw, 4rem); letter-spacing: var(--tracking-tight); color: var(--accent-ink); }
+.carnet__price span { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-700); margin-left: 0.4em; }
+.carnet__foot { border-top: var(--rule) solid var(--ink); padding: var(--space-3) var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-500); background: var(--bg); }
+.socio__list { display: grid; gap: var(--space-3); }
+.socio__list li { position: relative; padding-left: 1.6rem; font-size: var(--fs-lg); line-height: 1.35; }
+.socio__list li::before { content: ""; position: absolute; left: 0; top: 0.34em; width: 0.8rem; height: 0.8rem; background: var(--accent); }
+.socio__gift { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.02em; color: var(--accent-ink); border: 2px solid var(--accent); padding: 0.7em 0.9em; }
+.socio__gift b { color: var(--ink); }
+.carnet__join .btn { justify-self: start; }
+.socio__note { font-family: var(--font-mono); font-size: 0.78rem; color: var(--gray-700); }
+
+/* --- Cierre (la regla base .cierre vive en variant-comunidad) --- */
+.cierre h2 { color: #fff; max-width: 22ch; margin-inline: auto; }
+.cierre p { color: var(--green-tint); max-width: 44ch; margin: var(--space-2) auto 0; }
+.cierre__cta { margin-top: var(--space-3); display: inline-flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; }
+.cierre__note { color: var(--green-tint); font-family: var(--font-mono); font-size: 0.78rem; margin-top: var(--space-3); max-width: 46ch; margin-inline: auto; }
+
+/* --- Breakpoints --- */
+@media (min-width: 720px) {
+  .vida__grid { grid-template-columns: 1fr 1fr; }
+  .carnet__body { grid-template-columns: 1.3fr 1fr; gap: var(--space-6); align-items: start; }
+  .equipos__stats { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 940px) {
+  .club-hero__grid { grid-template-columns: 1.05fr 0.95fr; gap: var(--space-5); }
+  .viernes__grid { grid-template-columns: 0.95fr 1.05fr; gap: var(--space-5); align-items: stretch; }
+  .viernes .club-foto { order: -1; aspect-ratio: auto; height: 100%; }
+  .vida__head { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-5); align-items: end; }
+}

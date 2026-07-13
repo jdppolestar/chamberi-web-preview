@@ -1,0 +1,195 @@
+/* Niños (Infantil) - página. Reutiliza tokens/base/variant-comunidad; solo lo propio.
+   Espíritu lúdico de la puerta infantil de la home: piezas flotando + confetti, sobre papel. */
+
+/* Máscaras de pieza que no trae variant-comunidad */
+/* Máscaras de pieza como data-URI (robustas: funcionan en headless y en cualquier entorno) */
+.pza--knight { --pza: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDggNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA2LjcuMiBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNCBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZD0iTTk2IDQ4TDgyLjcgNjEuM0M3MC43IDczLjMgNjQgODkuNSA2NCAxMDYuNWwwIDEzMi40YzAgMTAuNyA1LjMgMjAuNyAxNC4yIDI2LjZsMTAuNiA3YzE0LjMgOS42IDMyLjcgMTAuNyA0OC4xIDNsMy4yLTEuNmMyLjYtMS4zIDUtMi44IDcuMy00LjVsNDkuNC0zN2M2LjYtNSAxNS43LTUgMjIuMyAwYzEwLjIgNy43IDkuOSAyMy4xLS43IDMwLjNMOTAuNCAzNTBDNzMuOSAzNjEuMyA2NCAzODAgNjQgNDAwbDMyMCAwIDI4LjktMTU5YzIuMS0xMS4zIDMuMS0yMi44IDMuMS0zNC4zbDAtMTQuN0M0MTYgODYgMzMwIDAgMjI0IDBMODMuOCAwQzcyLjkgMCA2NCA4LjkgNjQgMTkuOGMwIDcuNSA0LjIgMTQuMyAxMC45IDE3LjdMOTYgNDh6bTI0IDY4YTIwIDIwIDAgMSAxIDQwIDAgMjAgMjAgMCAxIDEgLTQwIDB6TTIyLjYgNDczLjRjLTQuMiA0LjItNi42IDEwLTYuNiAxNkMxNiA1MDEuOSAyNi4xIDUxMiAzOC42IDUxMmwzNzAuNyAwYzEyLjUgMCAyMi42LTEwLjEgMjIuNi0yMi42YzAtNi0yLjQtMTEuOC02LjYtMTZMMzg0IDQzMiA2NCA0MzIgMjIuNiA0NzMuNHoiLz48L3N2Zz4="); }
+.pza--pawn { --pza: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA2LjcuMiBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNCBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZD0iTTIxNS41IDIyNGMyOS4yLTE4LjQgNDguNS01MC45IDQ4LjUtODhjMC01Ny40LTQ2LjYtMTA0LTEwNC0xMDRTNTYgNzguNiA1NiAxMzZjMCAzNy4xIDE5LjQgNjkuNiA0OC41IDg4TDk2IDIyNGMtMTcuNyAwLTMyIDE0LjMtMzIgMzJjMCAxNi41IDEyLjUgMzAgMjguNSAzMS44TDgwIDQwMGwxNjAgMEwyMjcuNSAyODcuOGMxNi0xLjggMjguNS0xNS4zIDI4LjUtMzEuOGMwLTE3LjctMTQuMy0zMi0zMi0zMmwtOC41IDB6TTIyLjYgNDczLjRjLTQuMiA0LjItNi42IDEwLTYuNiAxNkMxNiA1MDEuOSAyNi4xIDUxMiAzOC42IDUxMmwyNDIuNyAwYzEyLjUgMCAyMi42LTEwLjEgMjIuNi0yMi42YzAtNi0yLjQtMTEuOC02LjYtMTZMMjU2IDQzMiA2NCA0MzIgMjIuNiA0NzMuNHoiLz48L3N2Zz4="); }
+.pza--bishop { --pza: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA2LjcuMiBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNCBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZD0iTTEyOCAwQzExMC4zIDAgOTYgMTQuMyA5NiAzMmMwIDE2LjEgMTEuOSAyOS40IDI3LjQgMzEuN0M3OC40IDEwNi44IDggMTkwIDggMjg4YzAgNDcuNCAzMC44IDcyLjMgNTYgODQuN0w2NCA0MDBsMTkyIDAgMC0yNy4zYzI1LjItMTIuNSA1Ni0zNy40IDU2LTg0LjdjMC0zNy4zLTEwLjItNzIuNC0yNS4zLTEwNC4xbC05OS40IDk5LjRjLTYuMiA2LjItMTYuNCA2LjItMjIuNiAwcy02LjItMTYuNCAwLTIyLjZMMjcwLjggMTU0LjZjLTIzLjItMzguMS01MS44LTY5LjUtNzQuMi05MC45QzIxMi4xIDYxLjQgMjI0IDQ4LjEgMjI0IDMyYzAtMTcuNy0xNC4zLTMyLTMyLTMyTDEyOCAwek00OCA0MzJMNi42IDQ3My40Yy00LjIgNC4yLTYuNiAxMC02LjYgMTZDMCA1MDEuOSAxMC4xIDUxMiAyMi42IDUxMmwyNzQuNyAwYzEyLjUgMCAyMi42LTEwLjEgMjIuNi0yMi42YzAtNi0yLjQtMTEuOC02LjYtMTZMMjcyIDQzMiA0OCA0MzJ6Ii8+PC9zdmc+"); }
+.pza--queen { --pza: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA2LjcuMiBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNCBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZD0iTTI1NiAwYTU2IDU2IDAgMSAxIDAgMTEyQTU2IDU2IDAgMSAxIDI1NiAwek0xMzQuMSAxNDMuOGMzLjMtMTMgMTUtMjMuOCAzMC4yLTIzLjhjMTIuMyAwIDIyLjYgNy4yIDI3LjcgMTdjMTIgMjMuMiAzNi4yIDM5IDY0IDM5czUyLTE1LjggNjQtMzljNS4xLTkuOCAxNS40LTE3IDI3LjctMTdjMTUuMyAwIDI3IDEwLjggMzAuMiAyMy44YzcgMjcuOCAzMi4yIDQ4LjMgNjIuMSA0OC4zYzEwLjggMCAyMS0yLjcgMjkuOC03LjRjOC40LTQuNCAxOC45LTQuNSAyNy42IC45YzEzIDggMTcuMSAyNSA5LjIgMzhMMzk5LjcgNDAwIDM4NCA0MDBsLTQwLjQgMC0xNzUuMSAwTDEyOCA0MDBsLTE1LjcgMEw1LjQgMjIzLjZjLTcuOS0xMy0zLjgtMzAgOS4yLTM4YzguNy01LjMgMTkuMi01LjMgMjcuNi0uOWM4LjkgNC43IDE5IDcuNCAyOS44IDcuNGMyOS45IDAgNTUuMS0yMC41IDYyLjEtNDguM3pNMjU2IDIyNHMwIDAgMCAwczAgMCAwIDBzMCAwIDAgMHpNMTEyIDQzMmwyODggMCA0MS40IDQxLjRjNC4yIDQuMiA2LjYgMTAgNi42IDE2YzAgMTIuNS0xMC4xIDIyLjYtMjIuNiAyMi42TDg2LjYgNTEyQzc0LjEgNTEyIDY0IDUwMS45IDY0IDQ4OS40YzAtNiAyLjQtMTEuOCA2LjYtMTZMMTEyIDQzMnoiLz48L3N2Zz4="); }
+.pza--king { --pza: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDggNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA2LjcuMiBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNCBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZD0iTTIyNCAwYzE3LjcgMCAzMiAxNC4zIDMyIDMybDAgMTYgMTYgMGMxNy43IDAgMzIgMTQuMyAzMiAzMnMtMTQuMyAzMi0zMiAzMmwtMTYgMCAwIDQ4IDE1MiAwYzIyLjEgMCA0MCAxNy45IDQwIDQwYzAgNS4zLTEgMTAuNS0zLjEgMTUuNEwzNjggNDAwIDgwIDQwMCAzLjEgMjE1LjRDMSAyMTAuNSAwIDIwNS4zIDAgMjAwYzAtMjIuMSAxNy45LTQwIDQwLTQwbDE1MiAwIDAtNDgtMTYgMGMtMTcuNyAwLTMyLTE0LjMtMzItMzJzMTQuMy0zMiAzMi0zMmwxNiAwIDAtMTZjMC0xNy43IDE0LjMtMzIgMzItMzJ6TTM4LjYgNDczLjRMODAgNDMybDI4OCAwIDQxLjQgNDEuNGM0LjIgNC4yIDYuNiAxMCA2LjYgMTZjMCAxMi41LTEwLjEgMjIuNi0yMi42IDIyLjZMNTQuNiA1MTJDNDIuMSA1MTIgMzIgNTAxLjkgMzIgNDg5LjRjMC02IDIuNC0xMS44IDYuNi0xNnoiLz48L3N2Zz4="); }
+.pza--rook { --pza: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDggNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA2LjcuMiBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNCBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZD0iTTMyIDE5MkwzMiA0OGMwLTguOCA3LjItMTYgMTYtMTZsNjQgMGM4LjggMCAxNiA3LjIgMTYgMTZsMCA0MGMwIDQuNCAzLjYgOCA4IDhsMzIgMGM0LjQgMCA4LTMuNiA4LThsMC00MGMwLTguOCA3LjItMTYgMTYtMTZsNjQgMGM4LjggMCAxNiA3LjIgMTYgMTZsMCA0MGMwIDQuNCAzLjYgOCA4IDhsMzIgMGM0LjQgMCA4LTMuNiA4LThsMC00MGMwLTguOCA3LjItMTYgMTYtMTZsNjQgMGM4LjggMCAxNiA3LjIgMTYgMTZsMCAxNDRjMCAxMC4xLTQuNyAxOS42LTEyLjggMjUuNkwzNTIgMjU2bDE2IDE0NEw4MCA0MDAgOTYgMjU2IDQ0LjggMjE3LjZDMzYuNyAyMTEuNiAzMiAyMDIuMSAzMiAxOTJ6bTE3NiA5NmwzMiAwYzguOCAwIDE2LTcuMiAxNi0xNmwwLTQ4YzAtMTcuNy0xNC4zLTMyLTMyLTMycy0zMiAxNC4zLTMyIDMybDAgNDhjMCA4LjggNy4yIDE2IDE2IDE2ek0yMi42IDQ3My40TDY0IDQzMmwzMjAgMCA0MS40IDQxLjRjNC4yIDQuMiA2LjYgMTAgNi42IDE2YzAgMTIuNS0xMC4xIDIyLjYtMjIuNiAyMi42TDM4LjYgNTEyQzI2LjEgNTEyIDE2IDUwMS45IDE2IDQ4OS40YzAtNiAyLjQtMTEuOCA2LjYtMTZ6Ii8+PC9zdmc+"); }
+
+/* Salvaguarda: el grafismo flotante nunca genera scroll horizontal.
+   clip (no hidden): recorta sin crear contenedor de scroll -> no rompe el position:sticky del header. */
+body { overflow-x: clip; }
+
+/* ============ HERO: título grande + piezas flotando (sin foto) ============ */
+.kids-hero { position: relative; overflow: hidden; background: var(--bg); border-bottom: var(--rule-thick) solid var(--ink); padding-block: clamp(3rem, 8vw, 6rem) clamp(3.5rem, 9vw, 7rem); }
+.kids-hero__inner { position: relative; z-index: 2; max-width: 900px; margin-inline: auto; text-align: center; }
+.kids-hero .eyebrow { justify-content: center; }
+.kids-hero__title { font-size: clamp(2.2rem, 1.2rem + 5.4vw, 6.2rem); line-height: 0.95; text-wrap: balance; margin-top: var(--space-3); }
+.kids-hero__title .mark { background: linear-gradient(transparent 66%, var(--green-light) 66% 90%, transparent 90%); padding-inline: 0.04em; }
+.kids-hero__title .dot { color: var(--accent); }
+.kids-hero__lead { font-size: var(--fs-lg); line-height: 1.4; color: var(--ink-soft); max-width: 42ch; margin: var(--space-4) auto 0; }
+.kids-hero__cta { margin-top: var(--space-4); }
+.kids-hero__cta .btn { min-width: 15rem; justify-content: center; }
+.kids-hero__note { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--gray-700); margin: var(--space-3) auto 0; text-align: center; }
+
+/* Piezas flotando (grafismo con nuestras SVG, no interactivo) */
+.kids-pieces { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.kf { position: absolute; background-color: var(--green); opacity: 0.22;
+  -webkit-mask: var(--pza) center / contain no-repeat; mask: var(--pza) center / contain no-repeat; transform: rotate(var(--fr, 0deg)); }
+.kf--1 { width: clamp(84px, 10vw, 140px); height: clamp(96px, 11.5vw, 160px); top: 11%; left: 4%; --fr: -10deg; }
+.kf--2 { width: clamp(52px, 6.5vw, 86px); height: clamp(72px, 9vw, 118px); bottom: 11%; left: 12%; --fr: 8deg; background-color: var(--ink); opacity: 0.14; }
+.kf--3 { width: clamp(68px, 8vw, 112px); height: clamp(78px, 9.2vw, 128px); top: 15%; right: 6%; --fr: 9deg; }
+.kf--4 { width: clamp(84px, 10vw, 140px); height: clamp(96px, 11.5vw, 160px); bottom: 8%; right: 5%; --fr: -8deg; background-color: var(--ink); opacity: 0.13; }
+.kf--5 { width: clamp(56px, 6.5vw, 92px); height: clamp(64px, 7.5vw, 106px); top: 5%; left: 46%; --fr: 6deg; opacity: 0.14; }
+.kf--6 { width: clamp(48px, 5.5vw, 78px); height: clamp(58px, 6.6vw, 92px); bottom: 17%; right: 34%; --fr: -12deg; background-color: var(--ink); opacity: 0.12; }
+
+/* Confetti de cuadraditos (reusa .sq de variant-comunidad, aquí posicionados y algo mayores) */
+.kids-confetti { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.kids-confetti .sq { position: absolute; width: 16px; height: 16px; box-shadow: 2px 2px 0 rgba(0,0,0,.14); }
+
+/* Tablero de ajedrez detrás del título (relación ajedrez + juego), con parallax */
+.kids-board { position: absolute; z-index: 0; top: 12%; left: 50%; width: clamp(180px, 26vw, 340px); aspect-ratio: 1; pointer-events: none;
+  background-image: conic-gradient(rgba(0,153,0,.13) 0 25%, transparent 0 50%, rgba(0,153,0,.13) 0 75%, transparent 0);
+  background-size: 25% 25%; border: 3px solid rgba(13,13,13,.10);
+  transform: translate(-50%, var(--py, 0)) rotate(-7deg); }
+/* Dados (juegos de mesa): pegados a las esquinas del título, ligeramente superpuestos */
+.kids-die { position: absolute; z-index: 3; width: 64px; height: 64px; pointer-events: none;
+  background: #fff; border: var(--rule) solid var(--ink); box-shadow: var(--shadow-hard); padding: 10px;
+  display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+.kids-die i { align-self: center; justify-self: center; width: 10px; height: 10px; background: var(--ink); border-radius: 50%; }
+.kids-die--l { top: 46%; left: 19%; transform: translateY(var(--py, 0)) rotate(11deg); }
+.kids-die--r { top: 25%; right: 17%; transform: translateY(var(--py, 0)) rotate(-9deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .kf { animation: floaty 6.5s ease-in-out infinite; }
+  .kf--2, .kf--4, .kf--6 { animation-duration: 8s; animation-direction: reverse; }
+  .kf--3, .kf--5 { animation-duration: 7.2s; }
+  .kids-confetti .sq { animation: bob 4.5s ease-in-out infinite; }
+  .kids-confetti .sq:nth-child(2n) { animation-duration: 5.6s; }
+  .kids-confetti .sq:nth-child(3n) { animation-duration: 6.6s; }
+  @keyframes floaty { 0%,100% { transform: translateY(0) rotate(var(--fr,0deg)); } 50% { transform: translateY(-14px) rotate(var(--fr,0deg)); } }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(var(--r,0deg)); } 50% { transform: translateY(-8px) rotate(var(--r,0deg)); } }
+}
+
+/* ============ LOS PASOS (método adaptado, en escalera) ============ */
+.pasos { background: var(--bg); border-bottom: var(--rule) solid var(--ink); }
+.pasos__top { display: grid; gap: var(--space-4); align-items: start; }
+.pasos__intro { font-size: var(--fs-lg); color: var(--ink-soft); max-width: 52ch; margin-top: var(--space-2); }
+/* Foto real del ambiente de clase (marco de papel + sombra dura + leve giro) */
+.pasos__photo { position: relative; margin: 0; border: var(--rule) solid var(--ink); box-shadow: var(--shadow-hard); overflow: hidden; aspect-ratio: 13 / 10; transform: rotate(1.4deg); }
+.pasos__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pasos__list { list-style: none; margin-top: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+.paso { position: relative; display: grid; grid-template-columns: auto auto 1fr; gap: var(--space-3); align-items: center;
+  border: var(--rule) solid var(--ink); background: #fff; padding: var(--space-3) var(--space-4); box-shadow: var(--shadow-hard);
+  transition: transform .12s ease, box-shadow .12s ease; }
+.paso:hover { transform: translate(-3px,-3px); box-shadow: 11px 11px 0 var(--ink); }
+.paso__ico { width: 30px; height: 38px; flex: none; background-color: var(--accent); -webkit-mask: var(--pza) center / contain no-repeat; mask: var(--pza) center / contain no-repeat; }
+.paso__n { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.2rem, 1.6rem + 2.2vw, 3.2rem); line-height: 0.8; letter-spacing: var(--tracking-tight); color: var(--accent); }
+.paso__body h3 { margin-bottom: 0.3rem; }
+.paso__body p { color: var(--ink-soft); font-size: var(--fs-base); max-width: 60ch; }
+
+/* La parte lúdica de las clases (juegos de mesa), bajo la intro y frente a la foto */
+.pasos__play { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-4);
+  border: var(--rule) solid var(--ink); background: #fff; box-shadow: var(--shadow-hard); padding: var(--space-3); }
+.pasos__play h3 { font-size: var(--fs-xl); margin-bottom: 0.2rem; }
+.pasos__play p { color: var(--ink-soft); font-size: var(--fs-sm); max-width: 40ch; }
+/* Dado (juegos de mesa) construido con CSS */
+.die { flex: none; width: 58px; height: 58px; background: var(--green-tint); border: var(--rule) solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 9px;
+  display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); transform: rotate(-6deg); }
+.die i { align-self: center; justify-self: center; width: 9px; height: 9px; background: var(--green-dark); border-radius: 50%; }
+
+/* Las clases (grupo semanal, placeholder) */
+.pasos__clases { display: grid; gap: var(--space-3); align-items: center; margin-top: var(--space-5); padding: var(--space-4); background: var(--green-tint); border: var(--rule) solid var(--ink); }
+.pasos__k { display: block; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-dark); margin-bottom: 0.4rem; }
+.pasos__clases p { font-size: var(--fs-lg); max-width: 56ch; }
+.pasos__clases .g { color: var(--green-dark); font-weight: 700; }
+.pasos__clases .tbc { font-family: var(--font-mono); font-weight: 700; font-size: 0.9em; background: #fff; border: 2px solid var(--ink); padding: 0.1em 0.4em; white-space: nowrap; }
+.pasos__clases .btn { justify-self: start; }
+.proto-note { font-family: var(--font-mono); font-size: 0.72rem; color: var(--gray-500); margin-top: var(--space-2); }
+
+/* ============ QUÉ SE LLEVAN (beneficios honestos) ============ */
+.benes { background: var(--bg-alt); border-bottom: var(--rule) solid var(--ink); }
+.benes__lead { font-size: var(--fs-lg); color: var(--ink-soft); max-width: 58ch; margin-top: var(--space-2); }
+.benes__grid { display: grid; gap: var(--space-3); margin-top: var(--space-5); grid-template-columns: 1fr; }
+.bene { position: relative; overflow: hidden; border: var(--rule) solid var(--ink); background: #fff; padding: var(--space-4); box-shadow: var(--shadow-hard); }
+.bene > * { position: relative; z-index: 1; }
+.bene__wm { position: absolute; z-index: 0; right: -14px; bottom: -18px; width: 104px; height: 130px; background-color: var(--ink); opacity: 0.06;
+  -webkit-mask: var(--pza) center / contain no-repeat; mask: var(--pza) center / contain no-repeat; transform: rotate(-8deg); }
+.bene h3 { font-size: var(--fs-h3); margin-bottom: 0.4rem; }
+.bene p { color: var(--ink-soft); font-size: var(--fs-base); }
+.bene--fam { background: var(--green-tint); }
+.bene--fam .bene__wm { background-color: var(--green); opacity: 0.12; }
+/* Nota de estudios: a todo el ancho de columna y +2pt, pero discreta (no una caja que grita) */
+.benes__src { font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.7; letter-spacing: 0.01em; color: var(--gray-700); margin-top: var(--space-5); width: 100%; max-width: none;
+  border-top: var(--rule) solid var(--ink); padding-top: var(--space-3); }
+.benes__src b { color: var(--accent-ink); }
+.benes__src a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 2px; }
+.benes__src a:hover { color: var(--accent-ink); }
+
+/* ============ EL MAESTRO (tira clara: foto grande + cita destacada + botón) ============ */
+.maestro-mini { background: var(--bg-alt); border-block: var(--rule) solid var(--ink); }
+.maestro-mini__inner { display: grid; gap: var(--space-4); align-items: start; }
+.maestro-mini__photo { margin: 0; width: 100%; aspect-ratio: 4 / 3; border: var(--rule) solid var(--ink); box-shadow: var(--shadow-hard); overflow: hidden; }
+.maestro-mini__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; display: block; }
+.maestro-mini__text h3 { font-size: var(--fs-h3); margin-top: 0.2rem; }
+.maestro-mini__text p { color: var(--ink-soft); font-size: var(--fs-base); max-width: 52ch; margin: 0.5rem 0 var(--space-3); }
+/* Cita destacada (formato Voces maestras: comilla grande verde, sin borde lateral) */
+.maestro-mini__quote { position: relative; margin: 0; background: #fff; border: var(--rule) solid var(--ink); box-shadow: var(--shadow-hard); padding: var(--space-4) var(--space-4) var(--space-3); }
+.maestro-mini__quote::before { content: "\201C"; position: absolute; top: -0.32em; left: 0.12em; font-family: var(--font-display); font-weight: 800; font-size: 4.5rem; line-height: 1; color: var(--accent); }
+.maestro-mini__quote p { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); line-height: 1.25; color: var(--ink); max-width: 34ch; }
+.maestro-mini__quote cite { display: block; margin-top: var(--space-2); font-family: var(--font-mono); font-style: normal; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); }
+
+/* ============ TORNEOS Y VERANO ============ */
+.torneos { position: relative; overflow: hidden; background: var(--bg); border-bottom: var(--rule) solid var(--ink); }
+.torneos__confetti .sq { width: 16px; height: 16px; box-shadow: 2px 2px 0 rgba(0,0,0,.14); }
+.torneos .wrap { position: relative; z-index: 2; }
+.torneos__lead { font-size: var(--fs-lg); color: var(--ink-soft); max-width: 54ch; margin-top: var(--space-2); }
+.torneos__grid { display: grid; gap: var(--space-3); margin-top: var(--space-5); grid-template-columns: 1fr; }
+.tcard { position: relative; overflow: hidden; border: var(--rule) solid var(--ink); background: #fff; padding: var(--space-4); box-shadow: var(--shadow-hard); display: flex; flex-direction: column; gap: 0.4rem; }
+.tcard > * { position: relative; z-index: 1; }
+.tcard__wm { position: absolute; z-index: 0; right: -16px; top: -10px; width: 116px; height: 145px; background-color: var(--green); opacity: 0.08;
+  -webkit-mask: var(--pza) center / contain no-repeat; mask: var(--pza) center / contain no-repeat; transform: rotate(10deg); }
+.tcard__k { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); }
+.tcard p { color: var(--ink-soft); font-size: var(--fs-base); max-width: 46ch; }
+.cats { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--space-2); }
+.cats span { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); border: 2px solid var(--ink); padding: 0.35em 0.7em; background: var(--green-tint); }
+.tcard__link { margin-top: auto; align-self: start; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; color: var(--accent-ink); border-bottom: 2px solid var(--accent); padding-top: var(--space-2); }
+.tcard__link:hover { color: var(--ink); }
+
+/* ============ CIERRE (la regla base .cierre vive en variant-comunidad) ============ */
+.cierre h2 { color: #fff; max-width: 24ch; margin-inline: auto; }
+.cierre p { color: var(--green-tint); max-width: 46ch; margin: var(--space-2) auto 0; }
+.cierre__cta { margin-top: var(--space-3); display: inline-flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; }
+.cierre .btn { background: #fff; color: var(--accent-ink); border-color: var(--ink); }
+.cierre .btn:hover { box-shadow: 6px 6px 0 rgba(0,0,0,.35); }
+.cierre__note { color: var(--green-tint); font-family: var(--font-mono); font-size: 0.78rem; margin-top: var(--space-3); max-width: 52ch; margin-inline: auto; }
+
+/* ============ Breakpoints ============ */
+/* Móvil: los dados no deben tapar el título/lead (el texto ocupa todo el ancho), a las esquinas.
+   Y cada paso reflúye: icono+número como cabecera arriba, cuerpo a ancho completo debajo. */
+@media (max-width: 620px) {
+  .kids-die { width: 50px; padding: 8px; }
+  .kids-die i { width: 8px; height: 8px; }
+  .kids-die--l { top: auto; bottom: 4%; left: 2%; }
+  .kids-die--r { top: 6%; right: 2%; }
+  .paso { grid-template-columns: auto 1fr; grid-template-areas: "ico num" "body body"; align-items: center; row-gap: var(--space-2); }
+  .paso__ico { grid-area: ico; }
+  .paso__n { grid-area: num; justify-self: start; }
+  .paso__body { grid-area: body; }
+}
+@media (min-width: 720px) {
+  .benes__grid { grid-template-columns: repeat(2, 1fr); }
+  .torneos__grid { grid-template-columns: repeat(2, 1fr); }
+  .pasos__clases { grid-template-columns: 1fr auto; }
+  /* Maestro: foto grande a la izquierda, texto arriba-dcha, cita destacada abajo-dcha */
+  .maestro-mini__inner { grid-template-columns: minmax(200px, 250px) 1fr; grid-template-areas: "photo text" "photo quote"; column-gap: var(--space-5); row-gap: var(--space-3); }
+  .maestro-mini__photo { grid-area: photo; max-width: none; height: 100%; aspect-ratio: auto; }
+  .maestro-mini__text { grid-area: text; }
+  .maestro-mini__quote { grid-area: quote; align-self: start; }
+}
+@media (min-width: 940px) {
+  .kids-hero__title { font-size: clamp(4.4rem, 1.6rem + 5vw, 6.2rem); }
+  .kids-hero__lead { font-size: var(--fs-xl); max-width: 46ch; }
+  .pasos__top { grid-template-columns: 1fr 0.82fr; column-gap: var(--space-5); }
+  .benes__grid { grid-template-columns: repeat(4, 1fr); }
+  /* Rompe la fila rígida: escalonado vertical alterno */
+  .benes__grid .bene:nth-child(even) { transform: translateY(20px); }
+  /* Escalera de pasos: solo con sitio de sobra (en tablet indentaba de más y desaprovechaba ancho) */
+  .paso--2 { margin-left: 3rem; width: calc(100% - 3rem); }
+  .paso--3 { margin-left: 6rem; width: calc(100% - 6rem); }
+  .paso--4 { margin-left: 9rem; width: calc(100% - 9rem); }
+}
