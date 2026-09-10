@@ -1,0 +1,163 @@
+/* Prototipo v2 del tablón. Solo tokens del tema: ni un color nuevo. */
+.tv{max-width:var(--maxw);margin-inline:auto;padding:var(--space-3) var(--gutter) var(--space-5)}
+
+/* ===== ESCRITORIO: dos columnas. Las pestañas de Ronda desaparecen porque
+   los emparejamientos caben SIEMPRE en el rail, como el lateral de Lichess. ===== */
+.tv-cols{display:grid;gap:var(--space-4);align-items:start}
+@media (min-width:1000px){
+  .tv-cols{grid-template-columns:330px 1fr}
+  .tv-rail{position:sticky;top:var(--space-2)}
+  .tv{padding-top:var(--space-4)}
+  .tv-cab h1{font-size:clamp(2rem,1.4rem + 2vw,3rem)}
+  .tv-cab .tv-sub{font-size:var(--fs-eyebrow);letter-spacing:var(--tracking-wider)}
+  .tv-nav{max-width:520px}
+  .tv-yo{margin-top:0}
+  .tv-rail .tv-t{font-size:.86rem}
+  .tv-rail .tv-t th,.tv-rail .tv-t td{padding:.32rem .15rem}
+  .tv-rail h2{font-family:var(--font-mono);font-size:.7rem;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--gray-500);margin:var(--space-3) 0 .4rem;
+    border-bottom:2px solid var(--ink);padding-bottom:.3rem;color:var(--ink)}
+  /* la cruzada respira: nombres enteros + Elo y federación */
+  .tv-main .tv-t{font-size:.95rem;table-layout:auto}
+  .tv-main .tv-t .nm{white-space:normal}
+  .tv-main .tv-t th,.tv-main .tv-t td{padding:.45rem .35rem}
+  .tv-main .tv-t .rd{width:44px}
+  .tv-main .tv-t .pos{width:44px}
+  .tv-main .tv-t .pj{width:44px}
+  .tv-main .tv-t .pt{width:56px;font-size:1.1rem}
+  .tv-main .tv-t .elo{width:56px;font-family:var(--font-mono);font-size:.76rem;color:var(--gray-500)}
+  .tv-main .tv-t tbody tr:hover td{background:var(--gray-100)}
+  .tv-main .tv-t tbody tr.mio:hover td{background:#d8f2d2}
+}
+@media (max-width:999px){ .tv-rail h2{display:none} .elo{display:none} }
+
+/* Mesas del rail: dos líneas por tablero, como el lateral de Lichess. */
+.tv-mesas{border-top:1px solid var(--gray-200)}
+.tv-mesa{display:flex;gap:.6rem;align-items:stretch;border-bottom:1px solid var(--gray-200);padding:.35rem 0}
+.tv-mesa__n{flex:none;width:22px;font-family:var(--font-mono);font-size:.7rem;color:var(--gray-500);
+  display:flex;align-items:center;justify-content:center}
+.tv-mesa__j{flex:1;min-width:0}
+.tv-mesa__l{display:flex;align-items:center;gap:.4rem;font-size:.85rem;line-height:1.35}
+.tv-mesa__l .pieza{flex:none;width:9px;height:9px;border:1.5px solid var(--ink)}
+.tv-mesa__l .pieza.n{background:var(--ink)}
+.tv-mesa__l .quien{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv-mesa__l .r{margin-left:auto;font-family:var(--font-mono);font-weight:700;font-size:.8rem}
+.tv-mesa--mio{background:var(--green-tint);margin-inline:-.4rem;padding-inline:.4rem}
+.tv-mesa--mio .quien{font-weight:600}
+
+/* --- 1. cabecera --- */
+.tv-cab h1{font-size:clamp(1.3rem,1rem + 1.6vw,2rem);margin:0;line-height:1.05}
+.tv-cab .tv-sub{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--gray-500);margin-top:.3rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* --- 2. navegador de ronda: barra negra, gobierna toda la página --- */
+.tv-nav{display:flex;gap:0;margin-top:.8rem;border:var(--rule) solid var(--ink)}
+.tv-nav button{font:inherit;background:var(--paper);border:0;cursor:pointer;color:var(--ink)}
+.tv-nav .tv-ar{width:44px;flex:none;display:grid;place-items:center;font-size:1.3rem;line-height:1}
+.tv-nav .tv-ar:disabled{color:var(--gray-300);cursor:default}
+.tv-nav .tv-ar+.tv-cur{border-left:var(--rule) solid var(--ink)}
+.tv-nav .tv-cur{flex:1;min-width:0;display:flex;align-items:center;gap:.5rem;padding:.6rem .7rem;
+  border-right:var(--rule) solid var(--ink);text-align:left}
+.tv-cur b{font-family:var(--font-display);font-weight:800;font-size:1.05rem;letter-spacing:var(--tracking-tight)}
+.tv-cur .tv-fecha{color:var(--gray-700);font-size:var(--fs-sm)}
+.tv-cur .tv-est{margin-left:auto;font-family:var(--font-mono);font-size:.7rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:.35rem;white-space:nowrap}
+.tv-est .dot{width:8px;height:8px;background:currentColor;flex:none}
+.tv-est--curso{color:var(--spark-ink)}
+.tv-est--jugada{color:var(--accent-ink)}
+.tv-est--futura{color:var(--gray-500)}
+.tv-grupos{display:flex;gap:.4rem;margin-top:.6rem}
+.tv-grupos:empty{display:none}
+.tv-grupos button{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.35rem .7rem;border:2px solid var(--ink);background:var(--paper);cursor:pointer}
+.tv-grupos button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+
+/* --- 3. TU PARTIDA: el elemento más fuerte de la página --- */
+.tv-yo{display:flex;align-items:center;gap:.9rem;margin-top:.8rem;
+  border:var(--rule) solid var(--ink);box-shadow:var(--shadow-hard-sm);padding:var(--space-2);background:var(--paper)}
+.tv-yo .mesa{flex:none;width:64px;height:64px;background:var(--ink);color:var(--paper);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.tv-yo .mesa s{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.16em;text-decoration:none;color:var(--on-dark-soft)}
+.tv-yo .mesa b{font-family:var(--font-display);font-weight:800;font-size:1.9rem}
+.tv-yo .txt{min-width:0}
+.tv-yo .l1{font-size:var(--fs-lg);line-height:1.25;font-family:var(--font-display);font-weight:700;
+  letter-spacing:var(--tracking-tight)}
+.tv-yo .l1 .col{background:var(--accent);color:var(--on-accent);padding:0 .28em}
+.tv-yo .l1 .col--n{background:var(--ink);color:var(--paper)}
+.tv-yo .l2{font-size:var(--fs-sm);color:var(--gray-700);margin-top:.35rem}
+.tv-yo .l2 button{font:inherit;background:0;border:0;padding:0;cursor:pointer;color:var(--accent-ink);
+  text-decoration:underline;text-underline-offset:2px}
+.tv-yo--vacio{border-style:dashed;box-shadow:none}
+.tv-yo select{font:inherit;font-size:var(--fs-sm);padding:.45rem;border:2px solid var(--ink);background:var(--paper);max-width:100%}
+
+/* --- 4. aviso de Jorge: voz del club, no dato --- */
+.tv-aviso{margin-top:var(--space-2);background:var(--green-note);border-left:var(--rule) solid var(--accent);
+  padding:.7rem .85rem}
+.tv-aviso .eyebrow{margin-bottom:.4rem}
+.tv-aviso--cronica{background:var(--gray-100);border-left-color:var(--ink)}
+.tv-aviso--cronica .eyebrow{color:var(--ink)}
+.tv-aviso--cronica .eyebrow::before{background:var(--ink)}
+.tv-aviso .tit{font-family:var(--font-display);font-weight:800;letter-spacing:var(--tracking-tight)}
+.tv-aviso .cuerpo{font-size:.86rem;line-height:1.45;margin:0;max-width:60ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tv-aviso .eyebrow{font-size:.68rem}
+.tv-aviso .firma{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--gray-500);margin-top:.45rem}
+.tv-aviso .firma button{font:inherit;background:0;border:0;padding:0;cursor:pointer;color:var(--accent-ink);text-decoration:underline}
+.tv-aviso--pendiente{background:var(--gray-100);border-left-color:var(--gray-300);color:var(--gray-500)}
+
+/* --- 5. pestañas --- */
+.tv-tabs{display:flex;margin-top:var(--space-2);border-bottom:var(--rule) solid var(--gray-200);overflow-x:auto;
+  scrollbar-width:none}
+.tv-tabs::-webkit-scrollbar{display:none}
+.tv-tabs button{font:inherit;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+  background:0;border:0;cursor:pointer;padding:.65rem .8rem;color:var(--gray-500);white-space:nowrap;
+  border-bottom:var(--rule) solid transparent;margin-bottom:calc(-1 * var(--rule))}
+.tv-tabs button[aria-selected=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--accent)}
+
+/* --- 6. tablas --- */
+.tv-panel{margin-top:var(--space-2)}
+.tv-t{border-collapse:collapse;width:100%;font-size:.9rem;table-layout:fixed}
+.tv-t th,.tv-t td{padding:.4rem .15rem;text-align:center;border-bottom:1px solid var(--gray-200)}
+.tv-t thead th{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--gray-500);border-bottom:2px solid var(--ink);padding-bottom:.4rem}
+.tv-t .nm{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:.3rem}
+.tv-t .nm--d{text-align:right;padding-right:.3rem;padding-left:0}
+.tv-t .pos{width:22px;font-family:var(--font-mono);font-size:.72rem;color:var(--gray-500)}
+.tv-t .rd{width:23px;font-variant-numeric:tabular-nums}
+.tv-t th.rd--now,.tv-t td.rd--now{background:var(--gray-100)}
+.tv-t th.rd--now{color:var(--spark-ink);font-weight:700}
+.tv-t .rd--vac{color:var(--gray-300)}
+.tv-t .rd--col{display:inline-block;width:11px;height:11px;border:1.5px solid var(--ink);vertical-align:-1px}
+.tv-t .rd--col.n{background:var(--ink)}
+.tv-t .rd--bye{color:var(--gray-500);font-family:var(--font-mono);font-size:.66rem}
+.tv-t .pj{width:22px;font-family:var(--font-mono);font-size:.72rem;color:var(--gray-500)}
+.tv-t .pt{width:30px;font-family:var(--font-display);font-weight:800}
+.tv-t .res{width:52px;font-family:var(--font-mono);font-weight:700;font-size:.8rem}
+.tv-t .res--vs{color:var(--gray-300);font-weight:400}
+.tv-t tr.podio .pos{color:var(--accent-ink);font-weight:700}
+.tv-t tr.mio td{background:var(--green-tint);font-weight:600}
+.tv-t tr.mio .rd--now{background:#d8f2d2}
+.tv-t tr.mio .nm::before{content:"▸ ";color:var(--accent-ink);font-weight:700}
+.tv-t .pgn{color:var(--accent-ink)}
+.tv-nota{font-size:var(--fs-eyebrow);color:var(--gray-700);margin-top:.7rem;line-height:1.5;max-width:62ch}
+
+/* --- 7. ficha, al pie --- */
+.tv-ficha{margin-top:.4rem;display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .55rem;
+  font-family:var(--font-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500)}
+.tv-ficha span+span::before{content:"·";margin-right:.55rem;color:var(--gray-300)}
+@media (min-width:1000px){ .tv-ficha{font-size:.72rem;letter-spacing:.09em;margin-top:.55rem} }
+.tv-ficha b{font-weight:700;color:var(--ink)}
+.tv-ficha a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
+
+/* --- vacíos --- */
+.tv-vacio{padding:var(--space-4) var(--space-2);text-align:center;color:var(--gray-500);font-size:var(--fs-sm);
+  border:2px dashed var(--gray-300)}
+
+@media (max-width:520px){
+  .tv{padding-inline:var(--space-2)}
+  .tv-yo{gap:var(--space-1);padding:.7rem}
+  .tv-yo .mesa{width:54px;height:54px}
+  .tv-yo .l1{font-size:1.05rem}
+  .tv-t{font-size:.82rem}
+  .tv-t .nm{font-size:.8rem}
+}
